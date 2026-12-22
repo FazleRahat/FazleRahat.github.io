@@ -1,8 +1,8 @@
 ---
 title: "A multimodal decision support framework for hydroponic production systems"
 shortTitle: "Hydroponic decision support"
-summary: "A local, agentic system that brings together plant images, sensor readings, and relevant retrieved knowledge to support decisions in hydroponic production. It is my proposed MS thesis and ongoing work in the iCPS Lab."
-blurb: "I am developing a local, agentic system that combines plant images, sensor readings, and relevant knowledge through retrieval, multimodal context selection, and sensor-access tools. My work includes the integration pipeline and sensor infrastructure, alongside investigations into hallucination, insufficient evidence, and disagreement across modalities. I am also interested in how users interpret the system's responses and how it can communicate the limits of its evidence."
+summary: "A locally run, agentic system that answers growers' questions using sensor readings, plant images, and agronomic sources, with citations they can check. It is my proposed MS thesis and ongoing work in the iCPS Lab."
+blurb: "I am building a locally run AI assistant that answers hydroponic growers’ questions from sensor readings, plant photos, and agronomic sources. It flags concerns they may not have noticed and shows the evidence behind each answer. A manuscript on this work is currently under review."
 status: ongoing
 context: proposed-ms-thesis
 role: "Graduate Research Assistant"

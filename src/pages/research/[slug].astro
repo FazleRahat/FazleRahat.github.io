@@ -1,15 +1,14 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
-import testbed from '../../assets/personalized-agronomist/data-acquisition-poster-photo.png';
-import replay from '../../assets/personalized-agronomist/nov09-full-conversation-replay.webp';
+import testbed from '../../assets/personalized-agronomist/testbed.png';
+import dashboard from '../../assets/personalized-agronomist/system-dashboard.webp';
+import answer from '../../assets/personalized-agronomist/monitoring-answer.webp';
+import recommendation from '../../assets/personalized-agronomist/monitoring-recommendation.webp';
+import evidence from '../../assets/personalized-agronomist/photo-evidence.webp';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { CONTEXT_LABELS, getResearch, STATUS_LABELS } from '../../lib/content';
-import {
-  HYDROPONIC_CASE_STUDY_PATH,
-  HYDROPONIC_DIAGRAM_PATH,
-  HYDROPONIC_RESEARCH_ID,
-} from '../../lib/hydroponic-case-study';
+import { getResearch } from '../../lib/content';
+import { HYDROPONIC_CASE_STUDY_PATH, HYDROPONIC_RESEARCH_ID } from '../../lib/hydroponic-case-study';
 import type { Research } from '../../lib/schemas';
 import { withBase } from '../../lib/site';
 
@@ -22,7 +21,29 @@ type Props = { research: Research };
 
 const { research }: Props = Astro.props;
 
-Astro.csp.insertDirective("frame-src 'self'");
+const screenshots = [
+  {
+    image: dashboard,
+    alt: 'Start screen with the chat and seven days of sensor readings',
+    caption: 'The start screen, with seven days of readings beside the chat.',
+  },
+  {
+    image: answer,
+    alt: 'Answer to a question about last Wednesday',
+    caption: 'A question about last Wednesday, answered from that day’s photos and readings.',
+  },
+  {
+    image: recommendation,
+    alt: 'Cited recommendations for leaf yellowing and high pH',
+    caption: 'Cited guidance for the leaf yellowing and high pH it found.',
+  },
+  {
+    image: evidence,
+    alt: 'Photo records behind the answer',
+    caption:
+      'The photos behind the answer, with their recorded observations. All screenshots use simulated sensor readings and re-dated sample photos.',
+  },
+];
 ---
 
 <BaseLayout
@@ -36,107 +57,64 @@ Astro.csp.insertDirective("frame-src 'self'");
     <header class="case-header">
       <a class="meta back" href={withBase('/research/')}>Back to research</a>
       <h1 id="case-study-title">{research.title}</h1>
-      <p class="lede">
-        I’m building a local AI assistant that combines plant photos, sensor history, and cited growing guidance
-        to help hydroponic growers decide what to check next.
-      </p>
+      <p class="lede">{research.blurb}</p>
       <div class="meta">
-        <p>{STATUS_LABELS[research.status]} · {CONTEXT_LABELS[research.context]}</p>
-        <p>{research.role}, {research.institution}{research.advisor && ` · Advised by ${research.advisor}`}</p>
+        <p>Manuscript under review</p>
       </div>
     </header>
 
     <section class="section" aria-labelledby="testbed">
       <h2 id="testbed">Research testbed</h2>
       <p class="measure">
-        When a grower asks how the plants are doing, a photo can help describe their visible condition. A sensor
-        history can reveal a change earlier in the day, and growing guidance can help the grower decide what to
-        check. I use a nutrient film technique bench at the iCPS Lab to bring those sources together.
-      </p>
-      <p class="measure">
-        The sensor feed tracks pH, electrical conductivity (EC), water temperature, air temperature, relative
-        humidity, reservoir level, and photosynthetic photon flux density (PPFD). The testbed uses a quantum
-        light sensor for PPFD, an ultrasonic distance sensor for reservoir level, and a Raspberry Pi camera
-        for plant images.
+        The testbed is a nutrient film technique bench growing lettuce at the iCPS Lab. Two sensing nodes sample
+        every 10 seconds: one measures pH, electrical conductivity (EC), water temperature, and reservoir level in
+        the nutrient solution, and the other measures air temperature, relative humidity, and light (PPFD). A
+        Raspberry Pi camera photographs the crop every 4 hours, and readings reach a local computer through a
+        LoRaWAN gateway.
       </p>
       <figure>
         <Image
           src={testbed}
-          alt="Research poster collage showing the hydroponic bench, quantum light sensor, Raspberry Pi camera, sensor assembly, and a robot dog."
+          alt="Hydroponic bench, quantum light sensor, Raspberry Pi camera, pH and EC probes, and a robot dog."
         />
-        <figcaption class="meta">The hydroponic bench and data acquisition setup pictured in the research poster.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section" aria-labelledby="demo">
-      <h2 id="demo">System in action</h2>
-      <p class="measure">
-        A grower can ask about their plants in plain language. The assistant draws on plant photos, sensor history,
-        and the reference library to describe what it sees, flag changes in the readings, and cite relevant growing
-        guidance. The example below uses simulated sensor readings.
-      </p>
-      <p class="meta measure">
-        In the app, expand <strong>Farm photos</strong> and <strong>Source pages</strong> to inspect the images and
-        cited pages. Select the screenshot to view it at full size.
-      </p>
-      <figure>
-        <a class="demo-image" href={replay.src} aria-label="Open the full-size conversation screenshot">
-          <Image
-            src={replay}
-            alt="The assistant answers a plant health question using lettuce photos, simulated sensor readings, and cited library guidance."
-          />
-        </a>
       </figure>
     </section>
 
     <section class="section" aria-labelledby="how-it-works">
       <h2 id="how-it-works">How it works</h2>
       <p class="measure">
-        The assistant routes library, plant-photo, and sensor questions to the relevant data. Depending on the
-        question, it resolves the time window, fetches observations or readings, and retrieves and ranks source
-        passages. The selected evidence then goes into answer generation and response checks.
+        For each question, the assistant selects the data it needs and combines it into a single answer. When the
+        photos or readings show a concern, it also looks up guidance on it, even if the grower did not ask. Because
+        the models run locally, farm data stays on site, and rule-based checks compare citations, numbers, and times
+        with the evidence.
       </p>
-      <p class="measure">
-        The separate <strong>Run demo refresh</strong> flow uses a vision-language model to save observations to the
-        photo journal. The walkthrough uses simulated sensor readings.
-      </p>
-      <figure>
-        <iframe
-          class="architecture"
-          title="Interactive architecture walkthrough"
-          src={withBase(HYDROPONIC_DIAGRAM_PATH)}
-          sandbox="allow-scripts"
-          loading="lazy"
-          height="1150"
-        />
-      </figure>
     </section>
 
-    <section class="section" aria-labelledby="ongoing-research">
-      <h2 id="ongoing-research">Ongoing research</h2>
+    <section class="section" aria-labelledby="demo">
+      <h2 id="demo">System in action</h2>
+      {
+        screenshots.map(({ image, alt, caption }) => (
+          <figure>
+            <a class="demo-image" href={image.src} aria-label={`Open the full-size screenshot: ${alt}`}>
+              <Image src={image} alt={alt} />
+            </a>
+            <figcaption class="meta">{caption}</figcaption>
+          </figure>
+        ))
+      }
+    </section>
+
+    <section class="section" aria-labelledby="evaluation">
+      <h2 id="evaluation">Evaluation and next steps</h2>
       <p class="measure">
-        I’m investigating how the system responds when evidence is incomplete or conflicting, such as when a plant
-        image and the sensor readings point in different directions, and how it can make those limits clear to growers.
+        I evaluate the system on this testbed, from how well it reads plant photos and finds evidence to whether its
+        citations hold up and how it runs on local hardware. I am now fine-tuning the vision models on crop images and
+        adding chain-of-thought reasoning. I also plan to add equipment, including robotic arms, to carry out physical
+        tasks on the farm with the grower’s approval.
       </p>
     </section>
   </article>
 </BaseLayout>
-
-<script>
-  const frame = document.querySelector<HTMLIFrameElement>('.architecture');
-  if (frame) {
-    const requestHeight = () => frame.contentWindow?.postMessage('hydroponic-diagram-measure', '*');
-    window.addEventListener('message', ({ source, data }) => {
-      if (source !== frame.contentWindow || data?.type !== 'hydroponic-diagram-height') return;
-      const { height } = data;
-      if (typeof height !== 'number' || !Number.isFinite(height) || height <= 0) return;
-      const borderHeight = frame.offsetHeight - frame.clientHeight;
-      frame.height = String(Math.ceil(height) + borderHeight);
-    });
-    frame.addEventListener('load', requestHeight);
-    requestHeight();
-  }
-</script>
 
 <style>
   .case-header {
@@ -157,8 +135,7 @@ Astro.csp.insertDirective("frame-src 'self'");
     margin-top: var(--space-5);
   }
 
-  figure img,
-  .architecture {
+  figure img {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-image);
   }
@@ -170,11 +147,5 @@ Astro.csp.insertDirective("frame-src 'self'");
   .demo-image {
     display: block;
     width: fit-content;
-  }
-
-  .architecture {
-    display: block;
-    width: 100%;
-    background: var(--color-surface);
   }
 </style>

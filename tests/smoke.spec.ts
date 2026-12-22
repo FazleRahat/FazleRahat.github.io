@@ -256,7 +256,7 @@ test.describe('home page: compact profile header', () => {
     const current = page.locator('section[aria-labelledby="research"] article').filter({ hasText: HYDROPONIC_TITLE });
     await expect(current).toContainText(HYDROPONIC_TITLE);
     await expect(current).toContainText('Ongoing · Proposed MS thesis');
-    await expect(current).toContainText('plant images, sensor readings, and relevant retrieved knowledge');
+    await expect(current).toContainText('using sensor readings, plant images, and agronomic sources');
     await expect(page.locator('main')).not.toContainText(/PhD candidate|Dr\. Md/);
   });
 
@@ -773,20 +773,20 @@ test.describe('research case study', () => {
 
     const demo = page.getByRole('region', { name: 'System in action' });
     await expect(demo).toContainText('simulated sensor readings');
-    await expect(demo).toContainText('Farm photos and Source pages');
-    await expect(demo.locator('figcaption')).toHaveCount(0);
+    await expect(demo.locator('figure')).toHaveCount(4);
+    await expect(demo.locator('figcaption')).toHaveCount(4);
     await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
     await page.getByRole('link', { name: 'Back to research' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Research' })).toBeVisible();
   });
 
-  test('the case study loads its media and the walkthrough fits the viewport', async ({ page, request }) => {
+  test('the case study loads its media on a phone screen', async ({ page, request }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(rel(HYDROPONIC_CASE_STUDY_PATH));
 
-    const fullSize = page.getByRole('link', { name: 'Open the full-size conversation screenshot' });
-    for (const image of [page.getByRole('img', { name: /^Research poster collage/ }), fullSize.getByRole('img')]) {
+    const fullSize = page.getByRole('link', { name: /^Open the full-size screenshot: Answer/ });
+    for (const image of [page.getByRole('img', { name: /^Hydroponic bench/ }), fullSize.getByRole('img')]) {
       await image.scrollIntoViewIfNeeded();
       expect(await image.evaluate(async (element) => {
         const img = element as HTMLImageElement;
@@ -796,55 +796,6 @@ test.describe('research case study', () => {
     }
     const fullSizeUrl = await fullSize.evaluate((link) => (link as HTMLAnchorElement).href);
     expect((await request.get(fullSizeUrl)).headers()['content-type']).toContain('image/webp');
-
-    const frame = page.getByRole('region', { name: 'How it works' }).locator('iframe');
-    await frame.scrollIntoViewIfNeeded();
-    const walkthrough = frame.contentFrame();
-    const heightDifference = () => walkthrough.locator('main').evaluate((main) =>
-      Math.abs(document.documentElement.clientHeight - Math.ceil(main.getBoundingClientRect().height)),
-    );
-    const arrowheadsAlign = () => walkthrough.locator('.wires').evaluate((svg) => {
-      const endpoints = Array.from(svg.querySelectorAll<SVGPathElement>('path.wire'), (wire) => {
-        const length = wire.getTotalLength();
-        return { tip: wire.getPointAtLength(length), shaft: wire.getPointAtLength(length - 7) };
-      });
-      return endpoints.every(({ tip, shaft }, index) => {
-        const dx = Math.abs(tip.x - shaft.x);
-        const dy = Math.abs(tip.y - shaft.y);
-        const straight = Math.min(dx, dy) < 0.25 && Math.max(dx, dy) > 6.75;
-        const separated = endpoints.slice(index + 1).every(({ tip: other }) =>
-          Math.hypot(tip.x - other.x, tip.y - other.y) >= 8,
-        );
-        return straight && separated;
-      });
-    });
-    await expect.poll(heightDifference).toBeLessThanOrEqual(1);
-    await expect(walkthrough.getByRole('heading', { name: 'Data acquisition in the lab' })).toHaveCount(0);
-    await expect(walkthrough.locator('path.wire')).toHaveCount(7);
-    await expect.poll(arrowheadsAlign).toBe(true);
-    await expect(walkthrough.getByRole('button', { name: 'Library', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    const play = walkthrough.getByRole('button', { name: 'Play', exact: true });
-    await play.click();
-    await walkthrough.getByRole('button', { name: 'Pause', exact: true }).click();
-    await expect(play).toBeVisible();
-
-    const photos = walkthrough.getByRole('button', { name: 'Plant photos', exact: true });
-    await photos.click();
-    await expect(photos).toHaveAttribute('aria-pressed', 'true');
-    await walkthrough.getByRole('button', { name: 'Sensor readings', exact: true }).click();
-    const next = walkthrough.getByRole('button', { name: 'Next step' });
-    await next.click();
-    await expect(walkthrough.locator('#step-title')).toHaveText('Time understanding');
-    await walkthrough.getByRole('button', { name: 'Run demo refresh' }).click();
-    await next.click();
-    await expect(walkthrough.locator('#step-title')).toHaveText('Vision-language model');
-    await next.click();
-    await expect(walkthrough.locator('#step-title')).toHaveText('Photo journal');
-    for (const width of [743, 1280]) {
-      await page.setViewportSize({ width, height: 761 });
-      await expect.poll(heightDifference).toBeLessThanOrEqual(1);
-      await expect.poll(arrowheadsAlign).toBe(true);
-    }
   });
 
   test('earlier research has no per-project pages or links', async ({ page }) => {
