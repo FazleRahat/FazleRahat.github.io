@@ -59,7 +59,7 @@ const links = [
     variant === 'full' && showcaseImage && item.showcase && (
       <figure class="showcase">
         <a class="showcase-image" href={withBase(item.showcase.full)} aria-label={`Open full size: ${item.showcase.alt}`}>
-          <Image src={showcaseImage} alt={item.showcase.alt} loading="eager" widths={[480, 800, 1200, 1600, showcaseImage.width]} sizes="(min-width: 860px) 760px, 100vw" />
+          <Image src={showcaseImage} alt={item.showcase.alt} loading="eager" widths={[480, 800, 1200, 1600, showcaseImage.width]} sizes="(min-width: 2200px) 1360px, (min-width: 1600px) 1120px, (min-width: 860px) 760px, 100vw" />
           <span class="extend" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -130,7 +130,7 @@ const links = [
   }
 
   .event-title {
-    max-width: 62ch;
+    max-width: var(--measure-entry);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
@@ -142,14 +142,14 @@ const links = [
 
   .place {
     margin-top: 2px;
-    max-width: 62ch;
+    max-width: var(--measure-entry);
     font-size: 0.875rem;
     color: var(--color-muted);
   }
 
   .summary {
     margin-top: var(--space-3);
-    max-width: 62ch;
+    max-width: var(--measure-entry);
     font-size: 0.9375rem;
     line-height: 1.6;
   }

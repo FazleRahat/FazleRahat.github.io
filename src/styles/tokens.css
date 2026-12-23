@@ -20,6 +20,7 @@
   --container: min(100% - 2 * var(--gutter), 800px);
   --container-wide: min(100% - 2 * var(--gutter), 1120px);
   --measure: 76ch;
+  --measure-entry: 62ch; /* publication and presentation entries */
 
   --space-1: 4px;
   --space-2: 8px;
@@ -54,6 +55,21 @@
   :root {
     --gutter: 40px;
     --section-gap: 48px;
+  }
+}
+
+/* Large monitors: a wider column, with the text filling it at its normal size. */
+@media (min-width: 1600px) {
+  :root {
+    --container: 1200px;
+    --measure: 100%;
+    --measure-entry: 100%;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --container: 1440px;
   }
 }
 

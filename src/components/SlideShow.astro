@@ -18,7 +18,7 @@ const first = slides[0]!;
   <div class="frame">
     <div class="strip" data-strip role="region" aria-label={`Slides: ${label}`} tabindex="0">
       {slides.map(({ image, alt }, index) => (
-        <Image src={image} alt={alt} loading={index === 0 ? 'eager' : 'lazy'} widths={[480, 800, 1200, image.width]} sizes="(min-width: 860px) 760px, 100vw" data-full={image.src} />
+        <Image src={image} alt={alt} loading={index === 0 ? 'eager' : 'lazy'} widths={[480, 800, 1200, image.width]} sizes="(min-width: 2200px) 1360px, (min-width: 1600px) 1120px, (min-width: 860px) 760px, 100vw" data-full={image.src} />
       ))}
     </div>
     <a class="extend" data-extend href={first.image.src} aria-label="Open this slide full size">
