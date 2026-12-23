@@ -13,7 +13,7 @@ export const experience: { title: string; kind: string; end: string | null }[] =
 /** The events page, its navigation link and its sitemap entry exist only while at least one event is public. */
 export const hasPublicEvents = events.some((item) => !item.draft);
 export const PRIMARY_ROUTES = ['/', '/research/', '/publications/', ...(hasPublicEvents ? ['/events/'] : []), '/teaching/', '/about/', '/cv/'];
-export const NAV_LABELS = ['Research', 'Publications', ...(hasPublicEvents ? ['Talks & Events'] : []), 'Teaching', 'About', 'CV'];
+export const NAV_LABELS = ['Research', 'Publications', ...(hasPublicEvents ? ['Presentations'] : []), 'Teaching', 'About', 'CV'];
 export const ALL_PAGES = [...PRIMARY_ROUTES, HYDROPONIC_CASE_STUDY_PATH];
 /** Earlier projects are represented by rows on the research overview. */
 export const REMOVED_CASE_STUDY_ROUTES = [

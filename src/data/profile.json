@@ -7,13 +7,13 @@
   "headline": "MS student · Graduate Research Assistant",
   "bioShort": [
     "I am an MS student in Information Technology and a Graduate Research Assistant in the Intelligent Cyber Physical Systems Lab at Kennesaw State University. I received my BSc in Computer Science & Engineering from Mawlana Bhashani Science and Technology University in Bangladesh.",
-    "My research focuses on natural language processing, large language models, multimodal agentic AI, and AI security and reliability. I have also worked in the field of smart healthcare and medical device security. I have a personal motto behind my efforts in research and development which I have developed since my early days in academia, and that is to bring technology close to people with reliability and trust."
+    "My research has focused on conversational AI, large language models, and AI security and reliability in domains such as smart healthcare and agriculture. Recently, I have been focusing on agentic AI in similar domains."
   ],
   "bioLong": [
     "I am pursuing an MS in Information Technology at Kennesaw State University, where I work as a Graduate Research Assistant in the Intelligent Cyber Physical Systems Lab with Dr. Xu Tao. My research in this lab centers on multimodal AI for agricultural decision support.",
-    "My proposed master's thesis focuses on an agentic multimodal framework for hydroponic decision support. I am building a system that retrieves relevant information and combines it with plant images and sensor readings to provide personalized recommendations. Building and testing this system with users has also shaped my interest in how people interpret AI-generated information, especially when evidence is incomplete or conflicting.",
+    "My master's research focuses on an agentic multimodal framework for hydroponic decision support. I am building a system that retrieves relevant information and combines it with plant images and sensor readings to provide personalized recommendations. Building and testing this system with users has also shaped my interest in how people interpret AI-generated information, especially when evidence is incomplete or conflicting.",
     "Previously, I completed my BSc in Computer Science & Engineering at Mawlana Bhashani Science and Technology University in Bangladesh. My undergraduate research with Dr. Mostofa Kamal Nasir examined fine-tuning language models for medical text interpretation under resource constraints. Through an independent collaboration with a team in Kennesaw State University's mHealth Lab, I also contributed to work on IoMT security, military readiness and wellness, and vaccination uptake.",
-    "Alongside research, I serve as a Graduate Teaching Assistant in the Department of Information Technology. I have helped faculty with courses in Python programming, operating systems and ethical hacking. I really enjoy mentoring and helping students develop their skills. Outside class, in the iCPS Lab, I have also mentored undergraduate students on their research projects."
+    "Alongside research, I served as a Graduate Teaching Assistant in the Department of Information Technology in 2026, helping faculty with courses in Python programming, operating systems and ethical hacking. I really enjoy mentoring and helping students develop their skills. Outside class, in the iCPS Lab, I have also mentored undergraduate students on their research projects."
   ],
   "institution": "Kennesaw State University",
   "department": "Department of Information Technology",
@@ -26,7 +26,7 @@
     "linkedin": "https://www.linkedin.com/in/md-fazle-rabbi-rahat-5bb6521a5/"
   },
   "researchInterests": [
-    "Natural Language Processing",
+    "Conversational AI",
     "Large Language Models",
     "Agentic AI",
     "AI Security and Reliability",
@@ -42,5 +42,5 @@
     "bytes": 174923,
     "sha256": "6dd89e1898e17d7abbe81e06e1babeae3a71db2d4c33da4e907a14ed69b483ac"
   },
-  "contentReviewedOn": "2026-11-01"
+  "contentReviewedOn": "2026-12-22"
 }

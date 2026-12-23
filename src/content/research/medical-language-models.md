@@ -15,7 +15,7 @@ themes:
   - "Medical text"
   - "Resource constraints"
 areas:
-  - "natural language processing"
+  - "conversational AI"
   - "large language models"
   - "smart healthcare"
 order: 2

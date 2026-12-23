@@ -83,13 +83,11 @@ export const profileLinks = () => {
   ].filter((link): link is { label: string; href: string } => Boolean(link));
 };
 
-export const CONTEXT_LABELS = {
-  'proposed-ms-thesis': 'Proposed MS thesis',
-  'undergraduate-thesis': 'Undergraduate thesis',
-  collaboration: 'Research collaboration',
-} as const;
-
-export const STATUS_LABELS = { ongoing: 'Ongoing', completed: 'Completed' } as const;
+/** "Published" is only for finished work that has a public paper; other finished work stays "Completed". */
+export function researchStatus(status: ResearchEntry['data']['status'], hasPublication: boolean): string {
+  if (status === 'ongoing') return 'Ongoing';
+  return hasPublication ? 'Published' : 'Completed';
+}
 
 /** Public talks and events, newest first. `sortOrder` breaks ties on the same date. */
 export async function getEvents(): Promise<SiteEvent[]> {

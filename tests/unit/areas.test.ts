@@ -23,11 +23,12 @@ describe('research areas', () => {
 
   it('gives every research term highlighted in the biography at least one tagged project', () => {
     const raw = loadRawContent();
-    const bio: string = raw.profile.bioShort.join(' ');
-    const lists = [bio.match(/research focuses on ([^.]+)/i)?.[1], bio.match(/(?:worked|work) in the field of ([^.]+)/i)?.[1]];
-    const terms = lists.flatMap((list) => (list ? list.split(list.includes(',') ? /,\s*(?:and\s+)?/i : /\s+and\s+/i) : [])).map((term) => term.trim());
+    const bio: string = raw.profile.bioShort.join(' ').toLowerCase();
+    const areas: string[] = raw.research.filter((entry) => !entry.data.draft).flatMap((entry) => entry.data.areas ?? []);
+    const tagged = new Set(areaSlugs(areas));
+    // The home page highlights project areas and research interests wherever the biography names them.
+    const terms = [...new Set([...areas, ...(raw.profile.researchInterests as string[])].map((term) => term.toLowerCase()))].filter((term) => bio.includes(term));
     assert.ok(terms.length >= 4, 'expected the biography to name its research areas');
-    const tagged = new Set(raw.research.filter((entry) => !entry.data.draft).flatMap((entry) => areaSlugs(entry.data.areas)));
     for (const term of terms) assert.ok(tagged.has(areaSlug(term)), `no research project is tagged "${term}"`);
   });
 });

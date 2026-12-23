@@ -1,0 +1,149 @@
+---
+// A deck shown one slide at a time. Without JavaScript the strip still scrolls sideways;
+// the script adds the previous/next buttons and keeps the counter and full-size link current.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = {
+  slides: { image: ImageMetadata; alt: string }[];
+  /** Names the slideshow for screen readers. */
+  label: string;
+};
+
+const { slides, label } = Astro.props;
+const first = slides[0]!;
+---
+
+<div class="slideshow" data-slideshow>
+  <div class="frame">
+    <div class="strip" data-strip role="region" aria-label={`Slides: ${label}`} tabindex="0">
+      {slides.map(({ image, alt }, index) => (
+        <Image src={image} alt={alt} loading={index === 0 ? 'eager' : 'lazy'} widths={[480, 800, 1200, image.width]} sizes="(min-width: 860px) 760px, 100vw" data-full={image.src} />
+      ))}
+    </div>
+    <a class="extend" data-extend href={first.image.src} aria-label="Open this slide full size">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+      </svg>
+    </a>
+  </div>
+  <div class="controls" data-controls hidden>
+    <button class="control" type="button" data-step="-1" aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+    <span class="meta" data-count role="status">Slide 1 of {slides.length}</span>
+    <button class="control" type="button" data-step="1" aria-label="Next slide"><span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<script>
+  for (const show of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const strip = show.querySelector<HTMLElement>('[data-strip]')!;
+    const extend = show.querySelector<HTMLAnchorElement>('[data-extend]')!;
+    const controls = show.querySelector<HTMLElement>('[data-controls]')!;
+    const count = show.querySelector<HTMLElement>('[data-count]')!;
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const slides = [...strip.querySelectorAll('img')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+
+    const update = (index: number) => {
+      current = index;
+      const text = `Slide ${index + 1} of ${slides.length}`;
+      if (count.textContent !== text) count.textContent = text;
+      extend.href = slides[index]!.dataset.full!;
+      // aria-disabled rather than disabled, so a button keeps the focus at either end.
+      for (const button of buttons) button.setAttribute('aria-disabled', String(!slides[index + Number(button.dataset.step)]));
+      // Fetch the neighbours early, so the next step never shows an empty slide.
+      for (const near of [index - 1, index + 1]) slides[near]?.setAttribute('loading', 'eager');
+    };
+    const go = (index: number) => {
+      if (!slides[index]) return;
+      update(index);
+      strip.scrollTo({ left: index * strip.clientWidth, behavior: reduced.matches ? 'auto' : 'smooth' });
+    };
+
+    for (const button of buttons) button.addEventListener('click', () => go(current + Number(button.dataset.step)));
+    strip.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      go(current + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    // Swiping or scrolling the strip by hand: follow it once it settles.
+    let settle = 0;
+    strip.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => update(Math.round(strip.scrollLeft / strip.clientWidth)), 120);
+    });
+    // Keep the same slide in view when the width changes.
+    new ResizeObserver(() => strip.scrollTo({ left: current * strip.clientWidth })).observe(strip);
+    update(0);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .slideshow {
+    margin-top: var(--space-4);
+  }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
+  }
+
+  .strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    background: #fff;
+  }
+
+  .strip:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .strip img {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  /* Sits on the slide, which is white in both themes, so its colours are fixed. */
+  .extend {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-control);
+    background: rgb(20 22 24 / 0.82);
+    color: #fff;
+  }
+
+  .extend:hover {
+    background: #000;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  .controls [aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: default;
+  }
+</style>

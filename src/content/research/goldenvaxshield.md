@@ -12,7 +12,7 @@ themes:
   - "mHealth"
   - "Vaccination uptake"
 areas:
-  - "multimodal agentic AI"
+  - "agentic AI"
   - "AI security and reliability"
   - "smart healthcare"
   - "medical device security"

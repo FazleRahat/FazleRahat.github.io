@@ -6,10 +6,6 @@
     "location": "Marietta, Georgia",
     "start": "2026-01",
     "expectedEnd": "2027-07",
-    "thesis": {
-      "label": "Proposed thesis",
-      "title": "Agentic multimodal AI and retrieval-augmented decision support for hydroponic production systems"
-    },
     "researchId": "hydroponic-decision-support",
     "reviewedOn": "2026-11-01"
   },

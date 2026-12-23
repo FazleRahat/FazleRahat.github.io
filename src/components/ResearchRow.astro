@@ -1,5 +1,5 @@
 ---
-import { CONTEXT_LABELS, STATUS_LABELS, type ResearchEntry } from '../lib/content';
+import { researchStatus, type ResearchEntry } from '../lib/content';
 import { areaSlugs } from '../lib/areas';
 import { doiUrl } from '../lib/citations';
 import { HYDROPONIC_CASE_STUDY_PATH, HYDROPONIC_RESEARCH_ID } from '../lib/hydroponic-case-study';
@@ -29,10 +29,7 @@ const papers = publications.flatMap((publication) => {
 
 <article class:list={['research-row', variant]} data-areas={areaSlugs(data.areas).join(' ') || undefined}>
   <Heading class="row-title">{data.title}</Heading>
-  <p class="meta status-line">
-    <span>{STATUS_LABELS[data.status]}</span> <span aria-hidden="true">·</span>
-    <span>{CONTEXT_LABELS[data.context]}</span>
-  </p>
+  <p class="meta status-line">{researchStatus(data.status, publications.length > 0)}</p>
   {
     variant !== 'compact' && (
       <p class="meta">

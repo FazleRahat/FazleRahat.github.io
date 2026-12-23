@@ -26,17 +26,10 @@ const currentRole = experience.find((role) => role.kind === 'research' && role.e
 const recentEvents = (await getEvents()).slice(0, 3);
 // The optional PhD-availability statement (site.json) is shown here, under the bio, until it expires.
 const announcement = currentAvailability(new Date().toISOString().slice(0, 10));
-// Read the lists directly from the biography so edits to a research phrase
-// (such as adding 'multimodal') are highlighted without a second content edit.
-const biography = profile.bioShort.join(' ');
-const currentAreas = biography.match(/research focuses on ([^.]+)/i)?.[1];
-const previousAreas = biography.match(/(?:worked|work) in the field of ([^.]+)/i)?.[1];
-const splitAreas = (text: string | undefined) => text
-  ? text.split(text.includes(',') ? /,\s*(?:and\s+)?/i : /\s+and\s+/i).map((area) => area.trim()).filter(Boolean)
-  : [];
+// Any research area named in the biography is highlighted: the areas the projects are tagged with,
+// plus the profile's research interests. Longest first, so a longer term wins over one inside it.
 const highlightedAreas = [...new Set([
-  ...splitAreas(currentAreas),
-  ...splitAreas(previousAreas),
+  ...research.flatMap((entry) => entry.data.areas ?? []),
   ...profile.researchInterests,
 ])].sort((a, b) => b.length - a.length);
 const interestPattern = new RegExp(`(${highlightedAreas.map((interest) => interest.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
@@ -94,8 +87,8 @@ const areaHref = (term: string) =>
     {recentEvents.length > 0 && (
       <section class="section" aria-labelledby="events">
         <div class="section-head">
-          <h2 id="events">Talks &amp; events</h2>
-          <a href={withBase('/events/')}>All talks &amp; events <span aria-hidden="true">↗</span></a>
+          <h2 id="events">Presentations</h2>
+          <a href={withBase('/events/')}>Presentation details <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="event-list">
           {recentEvents.map((item) => <EventEntry item={item} variant="compact" headingLevel="h3" />)}

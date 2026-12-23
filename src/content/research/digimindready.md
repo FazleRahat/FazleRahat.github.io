@@ -14,7 +14,7 @@ themes:
   - "Mobile app"
   - "Military readiness"
 areas:
-  - "natural language processing"
+  - "conversational AI"
   - "large language models"
   - "AI security and reliability"
 order: 4

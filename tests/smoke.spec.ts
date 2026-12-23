@@ -222,6 +222,7 @@ test.describe('home page: compact profile header', () => {
     expect(await headingTexts(page, 'h2')).toEqual([
       'Featured Research',
       'Publications',
+      ...(hasPublicEvents ? ['Presentations'] : []),
       'Experience',
     ]);
     await expect(page.locator('footer h2')).toHaveText('Get in touch');
@@ -255,7 +256,7 @@ test.describe('home page: compact profile header', () => {
     await page.goto('');
     const current = page.locator('section[aria-labelledby="research"] article').filter({ hasText: HYDROPONIC_TITLE });
     await expect(current).toContainText(HYDROPONIC_TITLE);
-    await expect(current).toContainText('Ongoing · Proposed MS thesis');
+    await expect(current).toContainText('Ongoing');
     await expect(current).toContainText('using sensor readings, plant images, and agronomic sources');
     await expect(page.locator('main')).not.toContainText(/PhD candidate|Dr\. Md/);
   });
@@ -311,7 +312,7 @@ test.describe('navigation', () => {
       ['/research/', 'Research'],
       [HYDROPONIC_CASE_STUDY_PATH, 'Research'],
       ['/publications/', 'Publications'],
-      ...(hasPublicEvents ? [['/events/', 'Talks & Events']] : []),
+      ...(hasPublicEvents ? [['/events/', 'Presentations']] : []),
       ['/teaching/', 'Teaching'],
       ['/about/', 'About'],
       ['/cv/', 'CV'],
@@ -648,15 +649,15 @@ test.describe('talks and events', () => {
   test('the page has its own route, heading and navigation entry once an event exists', async ({ page }) => {
     test.skip(publicEvents.length === 0, 'No events yet, so the hidden state is tested instead.');
     await page.goto(rel('/events/'));
-    await expect(page.getByRole('heading', { level: 1, name: 'Talks and events' })).toBeVisible();
-    await expect(page.locator('nav[aria-label="Primary"] .nav-inline [aria-current="page"]')).toHaveText('Talks & Events');
+    await expect(page.getByRole('heading', { level: 1, name: 'Presentations' })).toBeVisible();
+    await expect(page.locator('nav[aria-label="Primary"] .nav-inline [aria-current="page"]')).toHaveText('Presentations');
   });
 
   test('is hidden everywhere while there are no public events: no nav link, no page, no home section, no sitemap entry', async ({ page, request }) => {
     test.skip(publicEvents.length > 0, 'Events exist, so the populated layout is tested instead.');
     for (const route of ALL_PAGES) {
       await page.goto(rel(route));
-      await expect(page.getByRole('link', { name: /talks/i }), route).toHaveCount(0);
+      await expect(page.getByRole('link', { name: /presentations/i }), route).toHaveCount(0);
       await expect(page.locator('a[href$="/events/"]'), route).toHaveCount(0);
     }
     await page.goto('');
@@ -677,18 +678,18 @@ test.describe('talks and events', () => {
     expect(await page.locator('main h2').allTextContents()).toEqual(years);
 
     await page.goto('');
-    await expect(page.locator('#events')).toHaveText('Talks & events');
+    await expect(page.locator('#events')).toHaveText('Presentations');
     await expect(page.locator('section[aria-labelledby="events"] li.event')).toHaveCount(Math.min(3, ordered.length));
   });
 });
 
 test.describe('academic pages', () => {
-  test('About keeps expected graduation, proposed thesis and overlapping roles accurate', async ({ page }) => {
+  test('About keeps expected graduation and overlapping roles accurate', async ({ page }) => {
     await page.goto(rel('/about/'));
     const education = page.locator('section[aria-labelledby="education"]');
     await expect(education).toContainText('Master of Science in Information Technology');
     await expect(education).toContainText('January 2026 – Expected July 2027');
-    await expect(education).toContainText('Proposed thesis: Agentic multimodal AI and retrieval-augmented decision support for hydroponic production systems');
+    await expect(education).not.toContainText('Proposed thesis');
     await expect(education).toContainText('Bachelor of Science in Computer Science & Engineering');
     await expect(education).toContainText('February 2020 – August 2025');
     await expect(education).not.toContainText(/GPA|honors|award/i);
@@ -709,7 +710,7 @@ test.describe('academic pages', () => {
 
   test('Teaching lists the appointment and three courses in reverse term order', async ({ page }) => {
     await page.goto(rel('/teaching/'));
-    await expect(page.locator('section[aria-labelledby="appointment"]')).toContainText('Department of Information Technology, Kennesaw State University · January 2026 – present');
+    await expect(page.locator('section[aria-labelledby="appointment"]')).toContainText('Department of Information Technology, Kennesaw State University · January 2026 – December 2026');
     expect(await headingTexts(page, 'h3')).toEqual(['Fall 2026', 'Summer 2026']);
     const items = await page.locator('.courses li').allTextContents();
     expect(items.map((text) => text.split('·')[0]!.trim())).toEqual([
@@ -817,7 +818,7 @@ test.describe('research case study', () => {
     await page.goto(rel('/research/'));
     // Titles remain headings and any project links follow the description.
     await expect(page.locator('main article .row-title a')).toHaveCount(0);
-    await expect(page.locator('main')).toContainText('Ongoing · Proposed MS thesis');
+    await expect(page.locator('main')).toContainText('Ongoing');
     const titles = await page.locator('main article .row-title').allTextContents();
     expect(titles).toEqual([
       HYDROPONIC_TITLE,
@@ -838,12 +839,12 @@ test.describe('research areas', () => {
   const G = 'Context-aware mHealth for vaccination uptake';
   // The owner's taxonomy: which projects belong to each highlighted term in the biography.
   const AREAS: [slug: string, label: string, titles: string[]][] = [
-    ['natural-language-processing', 'natural language processing', [H, M, D]],
+    ['conversational-ai', 'conversational AI', [H, M, D]],
     ['large-language-models', 'large language models', [H, M, D]],
-    ['multimodal-agentic-ai', 'multimodal agentic AI', [H, G]],
     ['ai-security-and-reliability', 'AI security and reliability', [H, I, D, G]],
     ['smart-healthcare', 'smart healthcare', [M, G]],
-    ['medical-device-security', 'medical device security', [I, G]],
+    ['agriculture', 'agriculture', [H]],
+    ['agentic-ai', 'agentic AI', [H, G]],
   ];
 
   const highlighted = (page: Page) =>
@@ -911,7 +912,7 @@ test.describe('research areas', () => {
 
   test('following the link lands on the research page with that domain’s projects highlighted', async ({ page }) => {
     await page.goto('');
-    const term = page.locator('.bio [data-interest-term]').nth(3);
+    const term = page.locator('.bio [data-interest-term]').nth(2);
     await term.locator('[data-interest-trigger]').hover();
     await term.getByRole('link', { name: /See my research in this domain/ }).click();
     await expect(page).toHaveURL(/\/research\/\?area=ai-security-and-reliability$/);
@@ -925,7 +926,7 @@ test.describe('research areas', () => {
       expect(await highlighted(page)).toEqual([...titles].sort());
       const note = page.locator('[data-area-note]');
       await expect(note).toBeVisible();
-      await expect(note).toContainText(`${titles.length} projects on ${label}`);
+      await expect(note).toContainText(`${titles.length} ${titles.length === 1 ? 'project' : 'projects'} on ${label}`);
       // Highlighting never hides anything: all five projects stay on the page.
       await expect(page.locator('main article .row-title')).toHaveCount(5);
       await note.getByRole('link', { name: 'Show all research' }).click();

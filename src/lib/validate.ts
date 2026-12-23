@@ -229,6 +229,12 @@ export function validateContent(raw: RawContent, options: ValidationOptions): { 
     for (const field of [item.title, item.event, item.role, item.summary ?? '']) {
       if (PLACEHOLDER.test(field)) error(where, `placeholder text found: "${field.slice(0, 40)}"`);
     }
+    for (const picture of [item.post?.image, item.showcase, item.paperImage, ...(item.slides ?? []), ...(item.eventLogos ?? [])]) {
+      if (picture && options.files && !options.files.exists(`src/assets/${picture.src}`)) error(where, `image "${picture.src}" not found under src/assets`);
+    }
+    if (item.showcase && options.files && !options.files.exists(`public${item.showcase.full}`)) error(where, `showcase.full "${item.showcase.full}" not found under public/`);
+    if (item.eventLogos && !item.links.event) error(where, 'eventLogos needs links.event, the page it opens');
+    if (item.paperImage && !item.publicationId) error(where, 'paperImage needs publicationId, the paper it opens');
     for (const [name, link] of Object.entries(item.links)) {
       if (!link || !options.files) continue;
       if (link.startsWith('/') && !options.files.exists(`public${link}`)) error(where, `links.${name} "${link}" not found under public/`);

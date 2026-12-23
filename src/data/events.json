@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "id": "aicp-symposium-2026",
+    "title": "Agentic Personalized Agronomist: A Multimodal Framework for Real-Time Decision Support in Hydroponic Production Systems",
+    "type": "poster",
+    "role": "Presenter",
+    "event": "Artificial Intelligence in Crop Protection Symposium, University of Georgia",
+    "start": "2026-09-24",
+    "location": "Athens, GA",
+    "researchId": "hydroponic-decision-support",
+    "post": {
+      "url": "https://www.linkedin.com/posts/md-fazle-rabbi-rahat-5bb6521a5_a-few-days-ago-i-had-the-opportunity-to-activity-7516387270250311680-JL-N",
+      "title": "Poster Presentation",
+      "image": {
+        "src": "events/aicp-2026-team.jpg",
+        "alt": "Our team of three standing beside the poster at the symposium"
+      }
+    },
+    "links": {
+      "event": "https://ipm.uga.edu/artificial-intelligence-in-crop-protection-symposium/"
+    },
+    "draft": false,
+    "reviewedOn": "2026-12-22",
+    "showcase": {
+      "src": "events/aicp-2026-poster.webp",
+      "alt": "Our research poster, Agentic Personalized Agronomist, with introduction, methodology, preliminary results and future work",
+      "full": "/files/posters/aicp-2026-poster.webp"
+    },
+    "eventLogos": [
+      {
+        "src": "events/uga-extension-logo.png",
+        "alt": "University of Georgia Extension"
+      }
+    ]
+  },
+  {
+    "id": "chase-2025",
+    "title": "Optimizing IoMT Security Using Machine Learning: A Use Case-Based Scoping Review toward Smart and Connected Health",
+    "type": "conference-presentation",
+    "role": "Presenter",
+    "event": "ACM/IEEE International Conference on Connected Health: Applications, Systems and Engineering Technologies (CHASE)",
+    "start": "2025-06-24",
+    "end": "2025-06-26",
+    "location": "New York, NY",
+    "publicationId": "iomt-security-2025",
+    "researchId": "iomt-security-review",
+    "links": {
+      "event": "https://conferences.computer.org/chase2025/"
+    },
+    "draft": false,
+    "reviewedOn": "2026-12-22",
+    "eventLogos": [
+      {
+        "src": "events/chase-2025-logo.png",
+        "alt": "CHASE 2025"
+      }
+    ],
+    "paperImage": {
+      "src": "events/chase-2025-paper.webp",
+      "alt": "First page of the paper"
+    },
+    "slides": [
+      {
+        "src": "events/chase-2025-slides/01.webp",
+        "alt": "Slide 1: Title slide"
+      },
+      {
+        "src": "events/chase-2025-slides/02.webp",
+        "alt": "Slide 2: Background and motivation"
+      },
+      {
+        "src": "events/chase-2025-slides/03.webp",
+        "alt": "Slide 3: ML-based IoMT system (figure)"
+      },
+      {
+        "src": "events/chase-2025-slides/04.webp",
+        "alt": "Slide 4: Problem statement"
+      },
+      {
+        "src": "events/chase-2025-slides/05.webp",
+        "alt": "Slide 5: Our contributions"
+      },
+      {
+        "src": "events/chase-2025-slides/06.webp",
+        "alt": "Slide 6: Research methodology, with a PRISMA flow diagram"
+      },
+      {
+        "src": "events/chase-2025-slides/07.webp",
+        "alt": "Slide 7: Use case-based ML tool selection"
+      },
+      {
+        "src": "events/chase-2025-slides/08.webp",
+        "alt": "Slide 8: Use case-based ML tool selection (flowchart)"
+      },
+      {
+        "src": "events/chase-2025-slides/09.webp",
+        "alt": "Slide 9: Use cases 1 and 2: body-integrated devices and wireless communication security"
+      },
+      {
+        "src": "events/chase-2025-slides/10.webp",
+        "alt": "Slide 10: Use cases 3 and 4: network threat detection and resource-constrained devices"
+      },
+      {
+        "src": "events/chase-2025-slides/11.webp",
+        "alt": "Slide 11: Use cases 5 and 6: real-time health monitoring and small datasets"
+      },
+      {
+        "src": "events/chase-2025-slides/12.webp",
+        "alt": "Slide 12: Use cases 7 and 8: low-budget projects and privacy-sensitive applications"
+      },
+      {
+        "src": "events/chase-2025-slides/13.webp",
+        "alt": "Slide 13: Federated learning integration"
+      },
+      {
+        "src": "events/chase-2025-slides/14.webp",
+        "alt": "Slide 14: Discussion and future direction"
+      },
+      {
+        "src": "events/chase-2025-slides/15.webp",
+        "alt": "Slide 15: Conclusion"
+      },
+      {
+        "src": "events/chase-2025-slides/16.webp",
+        "alt": "Slide 16: Thank you and questions"
+      },
+      {
+        "src": "events/chase-2025-slides/17.webp",
+        "alt": "Slide 17: References, part 1"
+      },
+      {
+        "src": "events/chase-2025-slides/18.webp",
+        "alt": "Slide 18: References, part 2"
+      }
+    ]
+  }
+]

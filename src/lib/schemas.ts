@@ -185,6 +185,16 @@ export const eventSchema = z
     /** A paper presented at the event, linked through publications.json. */
     publicationId: id.optional(),
     researchId: id.optional(),
+    /** A post about the event, shown as a link card: its picture, name and site. */
+    post: z.strictObject({ url: httpsUrl, title: text, image }).optional(),
+    /** The poster or a key figure, shown large. `full` is the full-size file; `credit` is shown under it. */
+    showcase: image.extend({ full: publicPath }).optional(),
+    /** The talk's slides in order, shown as a slideshow. */
+    slides: z.array(image).min(2).optional(),
+    /** Logos of the hosts, shown on a card that opens links.event. */
+    eventLogos: z.array(image).min(1).optional(),
+    /** Picture of the paper, shown on a card that opens the DOI of publicationId. */
+    paperImage: image.optional(),
     links: z.strictObject({
       slides: eventLink.optional(),
       video: eventLink.optional(),
