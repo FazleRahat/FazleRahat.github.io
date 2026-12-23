@@ -43,7 +43,7 @@ const socialHtml = `<!doctype html><meta charset="utf-8">
 <div class="text">
   <div class="name">Md. Fazle Rabbi Rahat</div>
   <div class="role">AI research · Kennesaw State University</div>
-  <div class="focus">Natural Language Processing<br>Multimodal AI<br>AI Reliability</div>
+  <div class="focus">Conversational AI<br>Large Language Models<br>AI Agents<br>AI Reliability</div>
 </div>
 <img class="photo" alt="" src="data:image/jpeg;base64,${portrait}">`;
 

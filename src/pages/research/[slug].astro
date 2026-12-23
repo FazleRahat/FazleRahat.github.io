@@ -86,7 +86,8 @@ const screenshots = [
         For each question, the assistant selects the data it needs and combines it into a single answer. When the
         photos or readings show a concern, it also looks up guidance on it, even if the grower did not ask. Because
         the models run locally, farm data stays on site, and rule-based checks compare citations, numbers, and times
-        with the evidence.
+        with the evidence. To reduce hallucinations, guardrails cross-check the photos, readings, and sources against
+        each other and flag missing or conflicting information before the assistant responds.
       </p>
     </section>
 
@@ -108,7 +109,8 @@ const screenshots = [
       <h2 id="evaluation">Evaluation and next steps</h2>
       <p class="measure">
         I evaluate the system on this testbed, from how well it reads plant photos and finds evidence to whether its
-        citations hold up and how it runs on local hardware. I am now fine-tuning the vision models on crop images and
+        citations hold up and how it runs on local hardware. The metrics include temporal extraction accuracy,
+        context relevance, and faithfulness. I am now fine-tuning the vision models on crop images and
         adding chain-of-thought reasoning. I also plan to add equipment, including robotic arms, to carry out physical
         tasks on the farm with the grower’s approval.
       </p>

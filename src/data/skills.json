@@ -1,6 +1,8 @@
 [
-  { "id": "ai-ml", "label": "AI / ML", "items": ["LLMs", "VLMs", "Embeddings", "Vector Databases", "RAG", "Agentic Systems"] },
-  { "id": "tools", "label": "Tools", "items": ["PyTorch", "Hugging Face Transformers", "Ollama", "LangChain"] },
+  { "id": "ai-ml", "label": "AI / ML", "items": ["LLMs", "VLMs", "Embeddings", "RAG", "Agentic Systems"] },
+  { "id": "information-retrieval", "label": "Information Retrieval", "items": ["BM25", "Dense Retrieval", "Hybrid Search", "Reranking", "Vector Databases"] },
+  { "id": "tools", "label": "Frameworks & Tools", "items": ["PyTorch", "Hugging Face Transformers", "LangChain", "Ollama", "ChromaDB", "Git", "Docker"] },
+  { "id": "research-methods", "label": "Research Methods", "items": ["Systematic Literature Reviews", "Scoping Reviews", "Comparative Evaluation", "LLM Evals"] },
   { "id": "programming", "label": "Programming", "items": ["Python", "JavaScript", "Java", "C++"] },
   { "id": "application-development", "label": "Application Development", "items": ["React", "Flutter", "SwiftUI"] }
 ]
