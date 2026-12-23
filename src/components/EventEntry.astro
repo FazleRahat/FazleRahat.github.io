@@ -29,7 +29,8 @@ const pictures = (list: { src: string; alt: string }[] = []) =>
   });
 const eventLogos = pictures(item.eventLogos);
 const slides = pictures(item.slides);
-const paperUrl = publication?.doi ? doiUrl(publication.doi) : undefined;
+// The publisher's page (IEEE Xplore, for example) is preferred; the DOI is the fallback.
+const paperUrl = publication?.publisherUrl ?? (publication?.doi ? doiUrl(publication.doi) : undefined);
 const place = [item.event, item.location].filter(Boolean).join(', ');
 
 // Links you host under /public get the base path; everything else is an https URL.

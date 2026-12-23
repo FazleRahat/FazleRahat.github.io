@@ -193,7 +193,7 @@ export const eventSchema = z
     slides: z.array(image).min(2).optional(),
     /** Logos of the hosts, shown on a card that opens links.event. */
     eventLogos: z.array(image).min(1).optional(),
-    /** Picture of the paper, shown on a card that opens the DOI of publicationId. */
+    /** Picture of the paper, shown on a card that opens the publisher's page (or DOI) of publicationId. */
     paperImage: image.optional(),
     links: z.strictObject({
       slides: eventLink.optional(),
